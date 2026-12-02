@@ -3,8 +3,9 @@ import numpy
 import math
 import pygame.gfxdraw as gfxdraw
 import pygame.mouse as mouse
-
-
+import argparse
+parser = argparse.ArgumentParser(description='Process some data.')
+parser.add_argument("-o", "--options", type=int, default=0, help="if screen resolution should be low")
 class player:
     def __init__(self):
         self.vel = pg.Vector2([0, 0])
@@ -579,6 +580,8 @@ class player:
 pg.init()
 
 screen = pg.display.set_mode((1000, 700))
+if parser.parse_args().options == 1 :
+    screen = pg.display.set_mode((700, 500))
 pg.display.set_caption("Pinball Adventure Prototype")
     
 clock = pg.time.Clock()
