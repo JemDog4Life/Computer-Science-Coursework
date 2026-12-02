@@ -578,17 +578,17 @@ class player:
 
 
 pg.init()
-
+self = player()
 screen = pg.display.set_mode((1000, 700))
 if parser.parse_args().options == 1 :
     screen = pg.display.set_mode((700, 500))
+    self.surf = ((1000, 1000))
 pg.display.set_caption("Pinball Adventure Prototype")
     
 clock = pg.time.Clock()
 running = True
 dt = 0
 plpos = pg.Vector2(screen.get_height()/2, screen.get_width() / 2)
-self = player()
 while running:
     # poll for events
     # pygame.QUIT event means the user clicked X to close your window
@@ -604,8 +604,8 @@ while running:
     self.surf.fill(self.surfcol)   
     # flip() the display to put your work on screen
     self.physics()
-    self.char()
     self.ground()
+    self.char()
     screen.blit(self.surf, [int(screen.get_width()/2 - self.pos.x), int(screen.get_height()/2 - self.pos.y)])
     if pg.key.get_pressed()[pg.K_F5]:
         self.indbmode = True
