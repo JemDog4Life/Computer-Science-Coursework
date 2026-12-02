@@ -12,12 +12,7 @@ class player:
         self.pos = self.initpos
         self.acc = pg.Vector2([0, 0])
         self.grounded = False
-        self.horiacc = self.acc.x
-        self.vertiacc = self.acc.y
-        self.horivel = self.vel.x
-        self.vertivel = self.vel.y
-        self.horipos = self.pos.x
-        self.vertipos = self.pos.y
+        
         self.dir = self.acc = pg.Vector2([1, 0])
         self.dt = 0
         self.mass = 30
@@ -246,13 +241,13 @@ class player:
         self.surfcol = "cyan"
         self.deathzone = 2000
         self.bumpercentre = pg.Vector2(400, 700)
-        self.bumperradius = 50
+        self.bumperradius = 100
         pass
 
     def physics(self):                 
         self.dt = pg.time.get_ticks() * 10**-3                            
-        self.horiacc = 0
-        self.vertiacc = self.grav
+        self.acc.x = 0
+        self.acc.y = self.grav
 
        # self.collider( self.l1_startpos, self.l1_endpos, self.l1_height) 
        # self.collider(self.l2_startpos, self.l2_endpos, self.l2_height)
@@ -261,8 +256,7 @@ class player:
        # self.collider( self.l5_startpos, self.l5_endpos, self.l5_height)
        # self.collider(self.l6_startpos, self.l6_endpos, self.l6_height)
        # self.collider( self.l7_startpos, self.l7_endpos, self.l7_height)
-
-                
+    
 
      #   self.l1_vert1 = pg.Vector2([self.l1_startpos.x, self.l1_startpos.y - self.l1_height/2])
      #   self.l1_vert2 = pg.Vector2([self.l1_endpos.x, self.l1_endpos.y - self.l1_height/2])
@@ -276,6 +270,55 @@ class player:
      #   self.l1_mmid = (self.l1_endpos.y - self.l1_startpos.y)/(self.l1_endpos.x - self.l1_startpos.x)
      #   self.l1_cmid = self.l1_endpos.y - self.l1_mmid * self.l1_endpos.x
 
+        #if pg.mouse.get_pressed()[0] and self.indbmode:
+        #     self.platform(self.surf, "black", pg.Vector2((self.gtcrrmsps().x - 300), self.gtcrrmsps().y), pg.Vector2((self.gtcrrmsps().x + 300), self.gtcrrmsps().y), 100)   
+        #     pass
+
+
+        if pg.key.get_pressed()[pg.K_d]:
+
+            self.acc.x += 1.5
+            pass
+    
+        if pg.key.get_pressed()[pg.K_a]:                        
+            self.acc.x += -1.5
+            pass
+
+        
+        self.vel.x += self.acc.x - self.vel.x * 0.1
+        self.pos.x += self.vel.x
+
+     #   if self.l1_mmid * self.pos.x + self.l1_cmid > self.pos.y + self.radius*1.5 > self.l1_m1 * self.pos.x + self.l1_c1 and (self.l1_startpos.x - self.radius/2) < self.pos.x < (self.l1_endpos.x + self.radius/2): 
+     #    self.grounded = True
+     #    self.pos.y = self.l1_m1 * self.pos.x + self.l1_c1 - self.radius
+     #    self.vel.y = 0
+     #    self.collided = True
+     #   else:
+     #       self.grounded = False 
+     #       self.collided = False
+     #   pass       
+#
+     #   if self.l1_mmid * self.pos.x + self.l1_cmid < self.pos.y - self.radius*1.5 < self.l1_m2 * self.pos.x + self.l1_c2 and (self.l1_startpos.x - self.radius/2) < self.pos.x < (self.l1_endpos.x + self.radius/2): 
+     #    self.pos.y = self.l1_m2 * self.pos.x + self.l1_c2 + self.radius*1.5
+     #    self.collided = True
+     #   else:
+     #       self.collided = False 
+     #   pass       
+#
+     #   if self.l1_m1 * self.pos.x + self.l1_c1 <= self.pos.y <= self.l1_m2 * self.pos.x + self.l1_c2 and (self.l1_endpos.x + self.radius) >= self.pos.x >= self.l1_endpos.x:
+     #       self.collided = True
+     #       self.pos.x = self.l1_endpos.x + self.radius
+     #       pass
+#
+     #   if self.l1_m1 * self.pos.x + self.l1_c1 <= self.pos.y <= self.l1_m2 * self.pos.x + self.l1_c2 and (self.l1_startpos.x - self.radius) <= self.pos.x <= self.l1_startpos.x:    
+     #       self.collided = True
+     #       self.pos.x = self.l1_startpos.x - self.radius
+     #       pass
+
+        if pg.key.get_pressed()[pg.K_SPACE] and self.grounded:        
+               self.acc.y = self.jh                        
+               pass                                           
+
         self.platform(self.surf, self.l1_col, self.l1_startpos, self.l1_endpos, self.l1_height)
         self.platform(self.surf, self.l2_col, self.l2_startpos, self.l2_endpos, self.l2_height)
         self.platform(self.surf, self.l3_col, self.l3_startpos, self.l3_endpos, self.l3_height)
@@ -285,63 +328,13 @@ class player:
         self.platform(self.surf, self.l7_col, self.l7_startpos, self.l7_endpos, self.l7_height)
         self.platform(self.surf, "black", pg.Vector2(200, 1300), pg.Vector2(600, 1300), 100)
         self.bumper(self.surf, "green", self.bumpercentre, self.bumperradius, 0)
-        #if pg.mouse.get_pressed()[0] and self.indbmode:
-        #     self.platform(self.surf, "black", pg.Vector2((self.gtcrrmsps().x - 300), self.gtcrrmsps().y), pg.Vector2((self.gtcrrmsps().x + 300), self.gtcrrmsps().y), 100)   
-        #     pass
 
-
+        if self.pos.y + self.radius >= self.deathzone:
+            self.pos.x = self.l1_cent.x
+            self.pos.y = self.pos.x * self.l1_m1 + self.l1_c1 - self.radius
         
-
-        if pg.key.get_pressed()[pg.K_d]:
-
-            self.horiacc += 1.5
-            pass
-    
-        if pg.key.get_pressed()[pg.K_a]:                        
-            self.horiacc += -1.5
-            pass
-
-        
-        self.horivel += self.horiacc - self.horivel * 0.1
-        self.horipos += self.horivel
-
-     #   if self.l1_mmid * self.horipos + self.l1_cmid > self.vertipos + self.radius*1.5 > self.l1_m1 * self.horipos + self.l1_c1 and (self.l1_startpos.x - self.radius/2) < self.horipos < (self.l1_endpos.x + self.radius/2): 
-     #    self.grounded = True
-     #    self.vertipos = self.l1_m1 * self.horipos + self.l1_c1 - self.radius
-     #    self.vertivel = 0
-     #    self.collided = True
-     #   else:
-     #       self.grounded = False 
-     #       self.collided = False
-     #   pass       
-#
-     #   if self.l1_mmid * self.horipos + self.l1_cmid < self.vertipos - self.radius*1.5 < self.l1_m2 * self.horipos + self.l1_c2 and (self.l1_startpos.x - self.radius/2) < self.horipos < (self.l1_endpos.x + self.radius/2): 
-     #    self.vertipos = self.l1_m2 * self.horipos + self.l1_c2 + self.radius*1.5
-     #    self.collided = True
-     #   else:
-     #       self.collided = False 
-     #   pass       
-#
-     #   if self.l1_m1 * self.horipos + self.l1_c1 <= self.vertipos <= self.l1_m2 * self.horipos + self.l1_c2 and (self.l1_endpos.x + self.radius) >= self.horipos >= self.l1_endpos.x:
-     #       self.collided = True
-     #       self.horipos = self.l1_endpos.x + self.radius
-     #       pass
-#
-     #   if self.l1_m1 * self.horipos + self.l1_c1 <= self.vertipos <= self.l1_m2 * self.horipos + self.l1_c2 and (self.l1_startpos.x - self.radius) <= self.horipos <= self.l1_startpos.x:    
-     #       self.collided = True
-     #       self.horipos = self.l1_startpos.x - self.radius
-     #       pass
-
-        if pg.key.get_pressed()[pg.K_SPACE] and self.grounded:        
-               self.vertiacc = self.jh                        
-               pass                                           
-
-        if self.vertipos + self.radius >= self.deathzone:
-            self.horipos = self.l1_cent.x
-            self.vertipos = self.horipos * self.l1_m1 + self.l1_c1 - self.radius
-        
-        self.vertivel += int(self.vertiacc - self.vertivel * 0.05)
-        self.vertipos += int(self.vertivel)
+        self.vel.y += int(self.acc.y - self.vel.y * 0.05)
+        self.pos.y += int(self.vel.y)
 
     def rectcollider(self, startpos: pg.Vector2, endpos: pg.Vector2, height: float):
         vert1 = pg.Vector2([startpos.x, startpos.y - height/2])
@@ -357,10 +350,10 @@ class player:
 
 
 
-        if mmid * self.horipos + cmid >= (self.vertipos + self.radius*1.5) >= m1 * self.horipos + c1 and (startpos.x - self.radius/2) < self.horipos < (endpos.x + self.radius/2): 
-         self.vertipos = m1 * self.horipos + c1 - self.radius
-         self.vertivel = 0
-         self.vertiacc = 0
+        if mmid * self.pos.x + cmid >= (self.pos.y + self.radius*1.5) >= m1 * self.pos.x + c1 and (startpos.x - self.radius/2) < self.pos.x < (endpos.x + self.radius/2): 
+         self.pos.y = m1 * self.pos.x + c1 - self.radius
+         self.vel.y = 0
+         self.acc.y = 0
          self.collided = True
          self.grounded = True
         else:
@@ -368,23 +361,23 @@ class player:
             self.grounded = False
         pass       
 
-        if mmid * self.horipos + cmid < self.vertipos - self.radius < m2 * self.horipos + c2 and (startpos.x - self.radius/2) < self.horipos < (endpos.x + self.radius/2): 
-         self.vertipos = m2 * self.horipos + c2 + self.radius
+        if mmid * self.pos.x + cmid < self.pos.y - self.radius < m2 * self.pos.x + c2 and (startpos.x - self.radius/2) < self.pos.x < (endpos.x + self.radius/2): 
+         self.pos.y = m2 * self.pos.x + c2 + self.radius
          self.collided = True
         else:
             self.collided = False 
         pass       
 
-        if m1 * self.horipos + c1 <= self.vertipos <= m2 * self.horipos + c2 and self.horipos - self.radius  <= endpos.x <= self.horipos:
+        if m1 * self.pos.x + c1 <= self.pos.y <= m2 * self.pos.x + c2 and self.pos.x - self.radius  <= endpos.x <= self.pos.x:
             self.collided = True
-            self.horipos = endpos.x + self.radius
+            self.pos.x = endpos.x + self.radius
         else: 
             self.collided = False    
             pass
 
-        if m1 * self.horipos + c1 <= self.vertipos <= m2 * self.horipos + c2 and self.horipos + self.radius>= startpos.x >= self.horipos:    
+        if m1 * self.pos.x + c1 <= self.pos.y <= m2 * self.pos.x + c2 and self.pos.x + self.radius>= startpos.x >= self.pos.x:    
             self.collided = True
-            self.horipos = startpos.x - self.radius
+            self.pos.x = startpos.x - self.radius
         else:
             self.collided = False    
             pass
@@ -392,34 +385,40 @@ class player:
         
 
         if pg.key.get_pressed()[pg.K_SPACE] and self.grounded:                                                                   
-               self.vertiacc = self.jh                                                                                      
+               self.acc.y = self.jh                                                                                      
                pass                              
         
         pass         
 
     def circlecollider(self, centre: pg.Vector2, radius: float):
-        if self.vertipos <= math.sqrt(radius**2 - (self.horipos - centre.x)**2):
-            self.collided = True
-            self.vertipos = math.sqrt(radius**2 - (self.horipos - centre.x)**2)
-        else:
-            self.collided = False
-            pass
+        if centre.distance_to(self.pos) <= radius + self.radius:
+        #    self.collided = True
+            dis = radius + self.radius - centre.distance_to(self.pos)
+            self.pos += (self.pos - centre)/centre.distance_to(self.pos) * dis
+            reflect = (self.vel - 2*(self.vel.dot((self.pos - centre).normalize()))*(self.pos - centre).normalize())
+            if(reflect.length() < 50):
+                self.vel = reflect.normalize() * 50
+                print("hi")
+            else:
+                self.vel = reflect
+                print("lo")
+            
         return self.collided
 
     def bumper(self, surf: pg.Surface, col: pg.Color, centre: pg.Vector2, radius:float, width: float):
         pg.draw.circle(surf, col, centre, radius, width)
-    #    self.circlecollider(centre, radius) ftyftuvtuf65f6
+        self.circlecollider(centre, radius) 
         pass                                                    
         
     def dbmode(self):
        self.dt = pg.time.get_ticks() * 10 ** -3
        if pg.key.get_pressed()[pg.K_m]:
-            self.horipos = self.l1_cent.x
-            self.vertipos = self.l1_m1 * self.horipos + self.l1_c1 - self.radius*1.5
+            self.pos.x = self.l1_cent.x
+            self.pos.y = self.l1_m1 * self.pos.x + self.l1_c1 - self.radius*1.5
             print("Re-initialised position")
             pass
 
-       print(str([self.horipos, self.vertipos]))    
+       print(str([self.pos.x, self.pos.y]))    
        
        if pg.key.get_pressed()[pg.K_DOWN]:
            self.grav -= 0.1
@@ -494,8 +493,8 @@ class player:
        print("Line ending position = " + str(self.l1_endpos))
 
        if pg.key.get_pressed()[pg.K_r]:
-            self.horipos = self.initpos.x
-            self.vertipos = self.l1_startpos.y - self.l1_height/2 - self.radius
+            self.pos.x = self.initpos.x
+            self.pos.y = self.l1_startpos.y - self.l1_height/2 - self.radius
             self.l1_startpos = pg.Vector2([self.l1_initstartx, self.l1_initstarty])
             self.l1_endpos = pg.Vector2([self.l1_initendx, self.l1_initendy])   
             self.l1_height = self.initheight
@@ -503,10 +502,10 @@ class player:
             self.jh = self.initjh         
             print("Re-initialised all attributes")
 
-       print(self.vertipos + self.radius*1.5 >= self.l1_m1 * self.horipos + self.l1_c1)    
+       print(self.pos.y + self.radius*1.5 >= self.l1_m1 * self.pos.x + self.l1_c1)    
                                         
     def char(self):
-           pg.draw.circle(self.surf, self.col, [self.horipos, self.vertipos], self.radius, self.width)
+           pg.draw.circle(self.surf, self.col, self.pos, self.radius, self.width)
            pass
 
     def platform(self, surf: pg.Surface, color: pg.Color, startpos: pg.Vector2, endpos: pg.Vector2, height: float):
@@ -515,7 +514,7 @@ class player:
          pass       
 
     def gtcrrmsps(self):
-        mousepos = pg.Vector2(mouse.get_pos()[0] + self.horipos - screen.get_width()/2, mouse.get_pos()[1] + self.vertipos - screen.get_height()/2)
+        mousepos = pg.Vector2(mouse.get_pos()[0] + self.pos.x - screen.get_width()/2, mouse.get_pos()[1] + self.pos.y - screen.get_height()/2)
         return mousepos
     
     def ground(self):
@@ -555,13 +554,13 @@ class player:
              pg.draw.circle(self.surf, 'red', self.l1_vert3, 10, 0)
              pg.draw.circle(self.surf, 'red', self.l1_vert4, 10, 0)
              pg.draw.circle(self.surf, 'blue', self.l1_cent, 5, 0)
-             pg.draw.line(self.surf, 'yellow', [self.horipos, (self.vertipos + self.radius)], self.l1_cent, 2)
-             # pg.draw.line(screen, 'yellow', [self.horipos, (self.vertipos + self.radius)], [self.horipos, self.l1_cent.y])
-             # pg.draw.line(screen, 'yellow', [self.horipos, self.l1_cent.y], self.l1_cent)
-             pg.draw.line(self.surf, 'yellow', self.l1_cent, [self.horipos, self.l1_m1 * self.horipos + self.l1_c1], 2)
+             pg.draw.line(self.surf, 'yellow', [self.pos.x, (self.pos.y + self.radius)], self.l1_cent, 2)
+             # pg.draw.line(screen, 'yellow', [self.pos.x, (self.pos.y + self.radius)], [self.pos.x, self.l1_cent.y])
+             # pg.draw.line(screen, 'yellow', [self.pos.x, self.l1_cent.y], self.l1_cent)
+             pg.draw.line(self.surf, 'yellow', self.l1_cent, [self.pos.x, self.l1_m1 * self.pos.x + self.l1_c1], 2)
              pg.draw.line(self.surf, 'yellow', self.l1_startpos, self.l1_endpos, 2)
-             pg.draw.line(self.surf, "yellow", self.bumpercentre, [self.horipos, self.vertipos], 2)
-
+             if (self.pos.x - self.bumpercentre.x)**2 + (self.pos.y - self.bumpercentre.y)**2 <= (self.bumperradius + self.radius)**2: pg.draw.line(self.surf, "yellow", self.bumpercentre, [self.pos.x, self.pos.y], 2)
+             else: pg.draw.line(self.surf, "red", self.bumpercentre, [self.pos.x, self.pos.y], 2)
              print("Vertex position 1 = " + str(self.l1_vert1))
              print("Vertex position 2 = " + str(self.l1_vert2))
              print("Vertex position 3 = " + str(self.l1_vert3))
@@ -601,10 +600,10 @@ while running:
     screen.fill("green")    
     self.surf.fill(self.surfcol)   
     # flip() the display to put your work on screen
-    self.char()
     self.physics()
+    self.char()
     self.ground()
-    screen.blit(self.surf, [int(screen.get_width()/2 - self.horipos), int(screen.get_height()/2 - self.vertipos)])
+    screen.blit(self.surf, [int(screen.get_width()/2 - self.pos.x), int(screen.get_height()/2 - self.pos.y)])
     if pg.key.get_pressed()[pg.K_F5]:
         self.indbmode = True
         pass
