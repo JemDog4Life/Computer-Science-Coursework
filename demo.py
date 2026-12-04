@@ -487,6 +487,10 @@ class player:
            self.l1_endpos.y += 1
            pass
 
+       if pg.key.get_pressed()[pg.K_z]:
+           self.grav = 0.9999
+           pass
+
        if pg.key.get_pressed()[pg.K_LEFTBRACKET]:
             self.l1_endpos.y -= 1
             pass
@@ -494,8 +498,8 @@ class player:
        print("Line ending position = " + str(self.l1_endpos))
 
        if pg.key.get_pressed()[pg.K_r]:
-            self.pos.x = self.initpos.x
-            self.pos.y = self.l1_startpos.y - self.l1_height/2 - self.radius
+            self.pos.x = self.l1_cent.x
+            self.pos.y = self.l1_m1 * self.pos.x + self.l1_c1 - self.radius*1.5
             self.l1_startpos = pg.Vector2([self.l1_initstartx, self.l1_initstarty])
             self.l1_endpos = pg.Vector2([self.l1_initendx, self.l1_initendy])   
             self.l1_height = self.initheight
@@ -560,7 +564,8 @@ class player:
              # pg.draw.line(screen, 'yellow', [self.pos.x, self.l1_cent.y], self.l1_cent)
              pg.draw.line(self.surf, 'yellow', self.l1_cent, [self.pos.x, self.l1_m1 * self.pos.x + self.l1_c1], 2)
              pg.draw.line(self.surf, 'yellow', self.l1_startpos, self.l1_endpos, 2)
-             if (self.pos.x - self.bumpercentre.x)**2 + (self.pos.y - self.bumpercentre.y)**2 <= (self.bumperradius + self.radius)**2: pg.draw.line(self.surf, "yellow", self.bumpercentre, [self.pos.x, self.pos.y], 2)
+             if (self.pos.x - self.bumpercentre.x)**2 + (self.pos.y - self.bumpercentre.y)**2 <= (self.bumperradius + self.radius)**2: 
+                 pg.draw.line(self.surf, "yellow", self.bumpercentre, [self.pos.x, self.pos.y], 2)
              else: pg.draw.line(self.surf, "red", self.bumpercentre, [self.pos.x, self.pos.y], 2)
              print("Vertex position 1 = " + str(self.l1_vert1))
              print("Vertex position 2 = " + str(self.l1_vert2))
@@ -581,16 +586,14 @@ pg.init()
 self = player()
 screen = pg.display.set_mode((1000, 700))
 if parser.parse_args().options == 1 :
-    screen = pg.display.set_mode((700, 500))
-    self.surf = ((1000, 1000))
-    
+    screen = pg.display.set_mode((700, 700))
+    self.surf = pg.Surface((1000,1000))
 pg.display.set_caption("Pinball Adventure Prototype")
     
 clock = pg.time.Clock()
 running = True
 dt = 0
 plpos = pg.Vector2(screen.get_height()/2, screen.get_width() / 2)
-
 while running:
     # poll for events
     # pygame.QUIT event means the user clicked X to close your window
