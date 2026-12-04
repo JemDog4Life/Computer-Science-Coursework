@@ -10,6 +10,12 @@ class proto:
         self.acc= pg.Vector2() # the acceleration of the player
         self.radius = 30 # the player's radius
         self.plcol = "blue" # the player's colour
+        self.l1_col = "black"
+        self.l1_startpos = pg.Vector2(50, 450)
+        self.l1_endpos = pg.Vector2(600, 450)
+        self.l1_height = 100
+        self.jh = 50
+        self.grav = 9.8
         pass
 
     def char(self):
@@ -18,6 +24,7 @@ class proto:
 
     def phyics(self):
         self.acc.x = 0 # initialises x acceleration as 0
+        self.acc.y = self.grav
 
         if pg.key.get_pressed()[pg.K_a]: #checks if 'a' key is being pressed
             self.acc.x += -1.5
@@ -30,11 +37,25 @@ class proto:
         self.vel.x += self.acc.x - self.vel.x*0.1
         self.pos.x += self.vel.x
 
+        if pg.key.get_pressed()[pg.K_SPACE]:
+            self.acc.y += -self.jh
+            pass
+
+        self.vel.y += self.acc.y - self.vel.y
+        self.pos.y += self.vel.y
+
+    def ground(self):
+        pg.draw.line(screen, self.l1_col, self.l1_startpos, self.l1_endpos, self.l1_height)
+        # draw a thick line to the screen acting as a platform
+        pass
+
+
+
     pass
 
 
 pg.init() # initialise the pygame game
-screen = pg.display.set_mode((700, 700)) # set the display with width 700 and height 700
+screen = pg.display.set_mode((640, 480)) # set the display with width 700 and height 700
     
 clock = pg.time.Clock()
 running = True # program is running
@@ -51,6 +72,7 @@ while running:
     screen.fill("green")
     self.char()
     self.phyics()
+    self.ground()
     # flip() the display to put your work on screen
   
     pg.display.flip()

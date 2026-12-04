@@ -6,7 +6,7 @@ import pygame.mouse as mouse
 import argparse
 parser = argparse.ArgumentParser(description='Process some data.')
 parser.add_argument("-o", "--options", type=int, default=0, help="if screen resolution should be low")
-class player:
+class proto:
     def __init__(self):
         self.vel = pg.Vector2([0, 0])
         self.initpos = pg.Vector2([350, 850])
@@ -583,7 +583,7 @@ class player:
 
 
 pg.init()
-self = player()
+self = proto()
 screen = pg.display.set_mode((1000, 700))
 if parser.parse_args().options == 1 :
     screen = pg.display.set_mode((640, 480))
