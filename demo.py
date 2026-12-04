@@ -586,8 +586,8 @@ pg.init()
 self = player()
 screen = pg.display.set_mode((1000, 700))
 if parser.parse_args().options == 1 :
-    screen = pg.display.set_mode((700, 700))
-    self.surf = pg.Surface((1000,1000))
+    screen = pg.display.set_mode((640, 480))
+    self.surf = pg.Surface((8000,2000))
 pg.display.set_caption("Pinball Adventure Prototype")
     
 clock = pg.time.Clock()
