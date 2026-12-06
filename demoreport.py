@@ -19,10 +19,11 @@ class proto:
         self.grounded: bool # on solid ground?
         self.collided: bool # colliding with a surface?
         self.indbmode = False # in debug mode?
+        self.surf = pg.Surface((8000, 8000)) # the game's background
         pass
 
     def char(self):
-        pg.draw.circle(screen, self.plcol, self.pos, self.radius) # draw the player's character to the screen
+        pg.draw.circle(self.surf, self.plcol, self.pos, self.radius) # draw the player's character to the screen
         pass
 
     def phyics(self):
@@ -220,7 +221,7 @@ class proto:
 
  
     def ground(self):
-        pg.draw.line(screen, self.l1_col, self.l1_startpos, self.l1_endpos, self.l1_height)
+        pg.draw.line(self.surf, self.l1_col, self.l1_startpos, self.l1_endpos, self.l1_height)
         # draw a thick line to the screen acting as a platform
 
         self.l1_vert1 = pg.Vector2(self.l1_startpos.x, self.l1_startpos.y - self.l1_height/2)# positions of the platform's verticies
@@ -233,17 +234,17 @@ class proto:
 
         if self.indbmode:
             # draw a circle at the centre of the platform
-            pg.draw.circle(screen, "blue", 
+            pg.draw.circle(self.surf, "blue", 
             pg.Vector2([(self.l1_endpos.x - self.l1_startpos.x )/2 + self.l1_startpos.x, (self.l1_startpos.y - self.l1_endpos.y)/2 + self.l1_endpos.y]), 5) 
-            pg.draw.circle(screen, "red", self.l1_vert1, 10)# draw a circle at the platform's vertices
-            pg.draw.circle(screen, "red", self.l1_vert2, 10)#
-            pg.draw.circle(screen, "red", self.l1_vert3, 10)#
-            pg.draw.circle(screen, "red", self.l1_vert4, 10)#
+            pg.draw.circle(self.surf, "red", self.l1_vert1, 10)# draw a circle at the platform's vertices
+            pg.draw.circle(self.surf, "red", self.l1_vert2, 10)#
+            pg.draw.circle(self.surf, "red", self.l1_vert3, 10)#
+            pg.draw.circle(self.surf, "red", self.l1_vert4, 10)#
             # draw a line between the player's position and the centre of the platform
-            pg.draw.line(screen, "yellow", self.pos, 
+            pg.draw.line(self.surf, "yellow", self.pos, 
             pg.Vector2([(self.l1_endpos.x - self.l1_startpos.x )/2 + self.l1_startpos.x, (self.l1_startpos.y - self.l1_endpos.y)/2 + self.l1_endpos.y]), 2)
             # draw a line between the player's position and the line that the top of the platform is on
-            pg.draw.line(screen, "yellow", 
+            pg.draw.line(self.surf, "yellow", 
             pg.Vector2([(self.l1_endpos.x - self.l1_startpos.x )/2 + self.l1_startpos.x, (self.l1_startpos.y - self.l1_endpos.y)/2 + self.l1_endpos.y]),
             (self.pos.x, self.pos.x * self.l1_m1 + self.l1_c1), 2)
         pass
@@ -269,10 +270,12 @@ while running:
 
     # RENDER YOUR GAME HERE
     screen.fill("green")
+    self.surf.fill("cyan")
     self.char()
     self.phyics()
     self.ground()
-    # flip() the display to put your work on screen
+    screen.blit(self.surf, (int(screen.get_width()/2 - self.pos.x),int(screen.get_height()/2 - self.pos.y)))
+    # flip() the display to put your work on self.surf
 
     if pg.key.get_pressed()[pg.K_1]: # press 1 to activate debug mode
         self.indbmode = True
