@@ -243,13 +243,42 @@ class proto:
         self.deathzone = 2000
         self.bumpercentre = pg.Vector2(400, 700)
         self.bumperradius = 100
+        self.flpprpnt1 = pg.Vector2(100, 800) 
+        self.flpprpnt2 = pg.Vector2(300, 1000) 
+        self.flpprpnt3 = pg.Vector2(200, 750)
+        self.flpprclr = [255, 0, 0]
         pass
+
+    def togglemode(self):
+        if pg.key.get_pressed()[pg.K_p] and self.in2dpfmode:
+            self.in2dpfmode = False
+            self.inpbmode = True
+            pass
+
+        if pg.key.get_pressed()[pg.K_b] and self.inpbmode:
+            self.inpbmode = False
+            self.in2dpfmode = True
+            pass    
+
+        pass    
 
     def physics(self):                 
         self.dt = pg.time.get_ticks() * 10**-3                            
         self.acc.x = 0
         self.acc.y = self.grav
+        self.togglemode()
 
+       # if pg.key.get_pressed()[pg.K_p] and self.in2dpfmode:
+       #     self.in2dpfmode = False
+       #     self.inpbmode = True
+       #     pass
+#
+       # if pg.key.get_pressed()[pg.K_l] and self.inpbmode:
+       #     self.inpbmode = False
+       #     self.in2dpfmode = True
+       #     pass    
+
+        #print(self.inpbmode)
        # self.collider( self.l1_startpos, self.l1_endpos, self.l1_height) 
        # self.collider(self.l2_startpos, self.l2_endpos, self.l2_height)
        # self.collider(self.l3_startpos, self.l3_endpos, self.l3_height)
@@ -276,12 +305,12 @@ class proto:
         #     pass
 
 
-        if pg.key.get_pressed()[pg.K_d]:
+        if pg.key.get_pressed()[pg.K_d] and self.in2dpfmode:
 
             self.acc.x += 1.5
             pass
     
-        if pg.key.get_pressed()[pg.K_a]:                        
+        if pg.key.get_pressed()[pg.K_a] and self.in2dpfmode:                        
             self.acc.x += -1.5
             pass
 
@@ -316,7 +345,7 @@ class proto:
      #       self.pos.x = self.l1_startpos.x - self.radius
      #       pass
 
-        if pg.key.get_pressed()[pg.K_SPACE] and self.grounded:        
+        if pg.key.get_pressed()[pg.K_SPACE] and self.grounded and self.in2dpfmode:        
                self.acc.y = self.jh                        
                pass                                           
 
@@ -385,7 +414,7 @@ class proto:
 
         
 
-        if pg.key.get_pressed()[pg.K_SPACE] and self.grounded:                                                                   
+        if pg.key.get_pressed()[pg.K_SPACE] and self.grounded and self.in2dpfmode:                                                                   
                self.acc.y = self.jh                                                                                      
                pass                              
         
@@ -399,10 +428,10 @@ class proto:
             reflect = (self.vel - 2*(self.vel.dot((self.pos - centre).normalize()))*(self.pos - centre).normalize())
             if(reflect.length() < 50):
                 self.vel = reflect.normalize() * 50
-                print("hi")
+                #print("hi")
             else:
                 self.vel = reflect
-                print("lo")
+               # print("lo")
             
         return self.collided
 
@@ -421,49 +450,49 @@ class proto:
 
        print(str([self.pos.x, self.pos.y]))    
        
-       if pg.key.get_pressed()[pg.K_DOWN]:
+       if pg.key.get_pressed()[pg.K_DOWN] and self.in2dpfmode:
            self.grav -= 0.1
            pass
            
-       if pg.key.get_pressed()[pg.K_UP]:  
+       if pg.key.get_pressed()[pg.K_UP] and self.in2dpfmode:  
            self.grav += 0.1 
            pass
        
        print("Gravity = " + str(self.grav))
 
-       if pg.key.get_pressed()[pg.K_LEFT]:
+       if pg.key.get_pressed()[pg.K_LEFT] and self.in2dpfmode:
            self.jh -= 1
            pass
 
-       if pg.key.get_pressed()[pg.K_RIGHT]:
+       if pg.key.get_pressed()[pg.K_RIGHT] and self.in2dpfmode:
            self.jh += 1                                                    
            pass
 
        print("Jump height = " + str(self.jh))  
 
-       if pg.key.get_pressed()[pg.K_RCTRL]:    
+       if pg.key.get_pressed()[pg.K_RCTRL] and self.in2dpfmode:    
            self.l1_height += 1                    
            pass                            
 
-       if pg.key.get_pressed()[pg.K_LCTRL]:    
+       if pg.key.get_pressed()[pg.K_LCTRL] and self.in2dpfmode:    
            self.l1_height -= 1                    
            pass 
 
        print("Line height = " + str(self.l1_height))     
 
-       if pg.key.get_pressed()[pg.K_RSHIFT]:
+       if pg.key.get_pressed()[pg.K_RSHIFT] and self.in2dpfmode:
            self.l1_startpos.x += 1             
            pass                            
        
-       if pg.key.get_pressed()[pg.K_LSHIFT]:                      
+       if pg.key.get_pressed()[pg.K_LSHIFT] and self.in2dpfmode:                      
            self.l1_startpos.x -= 1             
            pass     
         
-       if pg.key.get_pressed()[pg.K_SLASH]:    
+       if pg.key.get_pressed()[pg.K_SLASH] and self.in2dpfmode:    
            self.l1_endpos.x += 1          
            pass                           
                                                                              
-       if pg.key.get_pressed()[pg.K_BACKSLASH]:
+       if pg.key.get_pressed()[pg.K_BACKSLASH] and self.in2dpfmode:
            self.l1_endpos.x -= 1          
            pass          
 
@@ -473,25 +502,25 @@ class proto:
 
        print("Line length = " + str(math.sqrt((self.l1_endpos.x - self.l1_startpos.x)**2 + (self.l1_endpos.y - self.l1_startpos.y)**2)))   
 
-       if pg.key.get_pressed()[pg.K_COMMA]:
+       if pg.key.get_pressed()[pg.K_COMMA] and self.in2dpfmode:
            self.l1_startpos.y -= 1
            pass
 
-       if pg.key.get_pressed()[pg.K_PERIOD]:
+       if pg.key.get_pressed()[pg.K_PERIOD] and self.in2dpfmode:
             self.l1_startpos.y += 1
             pass
 
        print("Line starting position = " + str(self.l1_startpos))       
 
-       if pg.key.get_pressed()[pg.K_RIGHTBRACKET]:
+       if pg.key.get_pressed()[pg.K_RIGHTBRACKET] and self.in2dpfmode:
            self.l1_endpos.y += 1
            pass
 
-       if pg.key.get_pressed()[pg.K_z]:
+       if pg.key.get_pressed()[pg.K_z] and self.in2dpfmode:
            self.grav = 0.9999
            pass
 
-       if pg.key.get_pressed()[pg.K_LEFTBRACKET]:
+       if pg.key.get_pressed()[pg.K_LEFTBRACKET] and self.in2dpfmode:
             self.l1_endpos.y -= 1
             pass
 
@@ -505,9 +534,15 @@ class proto:
             self.l1_height = self.initheight
             self.grav = self.initgrav
             self.jh = self.initjh         
+            self.flpprpnt1 = pg.Vector2(100, 800) 
+            self.flpprpnt2 = pg.Vector2(300, 1000) 
+            self.flpprpnt3 = pg.Vector2(200, 750)
+            
             print("Re-initialised all attributes")
 
-       print(self.pos.y + self.radius*1.5 >= self.l1_m1 * self.pos.x + self.l1_c1)    
+            
+
+       #print(self.pos.y + self.radius*1.5 >= self.l1_m1 * self.pos.x + self.l1_c1)    
                                         
     def char(self):
            pg.draw.circle(self.surf, self.col, self.pos, self.radius, self.width)
@@ -518,16 +553,84 @@ class proto:
          self.rectcollider(startpos, endpos, height)
          pass       
 
-    def flipper(self, surf:pg.Surface, triangp1x:float, triangp1y:float, triangp2x:float,
-                triangp2y:float, triangp3x:float, triangp3y:float, col:pg.Color):
-        pivot = pg.Vector2((triangp2x - triangp1x)/2+triangp1x,
-                           (triangp2y-triangp1y)/2+triangp1y)
-        pivotradius = math.sqrt((triangp2x-triangp1x)**2 + (triangp2y-triangp2x)**2)
-        gfxdraw.filled_trigon(surf, triangp1x, triangp1y, triangp2x,
-                              triangp2y, triangp3x, triangp3y, col)
-      #  pg.draw.circle(surf, col, pivot, pivotradius)
-        pass    
+    def flipper(self, surf:pg.Surface, triangpt1:pg.Vector2, triangpt2:pg.Vector2, triangpt3:pg.Vector2, col:pg.Color):
+        
+        pivot = pg.Vector2((triangpt3.x - triangpt1.x)/2+triangpt1.x, (triangpt3.y-triangpt1.y)/2+triangpt1.y)
+        pivotradius = math.sqrt((triangpt3.x-triangpt1.x)**2 + (triangpt3.y-triangpt1.y)**2)/2
+       # print(pivotradius)
 
+        if pg.key.get_pressed()[pg.K_SPACE] and self.inpbmode:
+           triangpt1 = triangpt1.rotate(-30)
+           triangpt2 = triangpt2.rotate(-30)
+           triangpt3 = triangpt3.rotate(-30)
+        pass
+
+
+        
+        gfxdraw.filled_trigon(surf, int(triangpt1.x), int(triangpt1.y), int(triangpt2.x),
+                              int(triangpt2.y), int(triangpt3.x), int(triangpt3.y), col)
+        pg.draw.circle(surf, col, pivot, pivotradius)
+
+        if self.indbmode:
+            if pg.key.get_pressed()[pg.K_LEFT] and self.inpbmode:
+                triangpt1.x -= 1
+                pass
+
+            if pg.key.get_pressed()[pg.K_RIGHT] and self.inpbmode:
+                triangpt1.x += 1
+                pass
+
+            if pg.key.get_pressed()[pg.K_UP] and self.inpbmode:
+                triangpt1.y -= 1
+                pass
+
+            if pg.key.get_pressed()[pg.K_DOWN] and self.inpbmode:
+                triangpt1.y += 1
+                pass    
+
+            if pg.key.get_pressed()[pg.K_COMMA] and self.inpbmode:
+                triangpt2.x -= 1
+                pass
+
+            if pg.key.get_pressed()[pg.K_PERIOD] and self.inpbmode:
+                triangpt2.x += 1
+
+            if pg.key.get_pressed()[pg.K_SLASH] and self.inpbmode:
+                triangpt2.y -= 1
+                pass
+
+            if pg.key.get_pressed()[pg.K_RSHIFT] and self.inpbmode:
+                triangpt2.y += 1
+                pass
+
+            if pg.key.get_pressed()[pg.K_SEMICOLON] and self.inpbmode:
+                triangpt3.x -= 1
+                pass
+
+            if pg.key.get_pressed()[pg.K_QUOTE] and self.inpbmode:
+                triangpt3.x += 1
+                pass
+
+            if pg.key.get_pressed()[pg.K_LEFTBRACKET] and self.inpbmode:
+                triangpt3.y -= 1
+                pass
+
+            if pg.key.get_pressed()[pg.K_RIGHTBRACKET] and self.inpbmode:
+                triangpt3.y += 1
+                pass    
+
+            pg.draw.circle(self.surf, "blue", pivot, 5)
+            pg.draw.line(self.surf, "yellow", pivot, (triangpt3.x, triangpt3.y), 2)
+            pg.draw.line(self.surf, "pink", pivot, (triangpt1.x, triangpt1.y), 2)
+            pg.draw.line(self.surf, "green", pivot, (triangpt2.x, triangpt2.y), 2)
+            
+        pass     
+
+        print(triangpt2.rotate(10))
+
+        pass
+
+    
     def gtcrrmsps(self):
         mousepos = pg.Vector2(mouse.get_pos()[0] + self.pos.x - screen.get_width()/2, mouse.get_pos()[1] + self.pos.y - screen.get_height()/2)
         return mousepos
@@ -552,7 +655,7 @@ class proto:
          self.platform(self.surf, "black", pg.Vector2(200, 1300), pg.Vector2(600, 1300), 100)
          #gfxdraw.filled_trigon(self.surf, 100, 800, 300, 1000, 200, 750, [255, 0, 0])
          #pg.draw.circle(self.surf, "red", pg.Vector2(150, 775), 56)
-         self.flipper(self.surf, 100, 800, 300, 1000, 200, 750, [255, 0, 0])
+         self.flipper(self.surf, self.flpprpnt1, self.flpprpnt2, self.flpprpnt3, self.flpprclr)
          pg.draw.line(self.surf, "red", [0, self.deathzone], [self.surf.get_width(), self.deathzone], 10)
          self.l1_vert1 = pg.Vector2([self.l1_startpos.x, self.l1_startpos.y - self.l1_height/2])
          self.l1_vert2 = pg.Vector2([self.l1_endpos.x, self.l1_endpos.y - self.l1_height/2])
