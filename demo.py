@@ -518,6 +518,16 @@ class proto:
          self.rectcollider(startpos, endpos, height)
          pass       
 
+    def flipper(self, surf:pg.Surface, triangp1x:float, triangp1y:float, triangp2x:float,
+                triangp2y:float, triangp3x:float, triangp3y:float, col:pg.Color):
+        pivot = pg.Vector2((triangp2x - triangp1x)/2+triangp1x,
+                           (triangp2y-triangp1y)/2+triangp1y)
+        pivotradius = math.sqrt((triangp2x-triangp1x)**2 + (triangp2y-triangp2x)**2)
+        gfxdraw.filled_trigon(surf, triangp1x, triangp1y, triangp2x,
+                              triangp2y, triangp3x, triangp3y, col)
+      #  pg.draw.circle(surf, col, pivot, pivotradius)
+        pass    
+
     def gtcrrmsps(self):
         mousepos = pg.Vector2(mouse.get_pos()[0] + self.pos.x - screen.get_width()/2, mouse.get_pos()[1] + self.pos.y - screen.get_height()/2)
         return mousepos
@@ -540,9 +550,9 @@ class proto:
          self.platform(self.surf, self.l6_col, self.l6_startpos, self.l6_endpos, self.l6_height)
          self.platform(self.surf, self.l7_col, self.l7_startpos, self.l7_endpos, self.l7_height)
          self.platform(self.surf, "black", pg.Vector2(200, 1300), pg.Vector2(600, 1300), 100)
-         gfxdraw.filled_trigon(self.surf, 100, 800, 300, 1000, 200, 750, [255, 0, 0])
-         pg.draw.circle(self.surf, "red", pg.Vector2(150, 775), 56)
-
+         #gfxdraw.filled_trigon(self.surf, 100, 800, 300, 1000, 200, 750, [255, 0, 0])
+         #pg.draw.circle(self.surf, "red", pg.Vector2(150, 775), 56)
+         self.flipper(self.surf, 100, 800, 300, 1000, 200, 750, [255, 0, 0])
          pg.draw.line(self.surf, "red", [0, self.deathzone], [self.surf.get_width(), self.deathzone], 10)
          self.l1_vert1 = pg.Vector2([self.l1_startpos.x, self.l1_startpos.y - self.l1_height/2])
          self.l1_vert2 = pg.Vector2([self.l1_endpos.x, self.l1_endpos.y - self.l1_height/2])
