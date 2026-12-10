@@ -247,6 +247,7 @@ class proto:
         self.flpprpnt2 = pg.Vector2(300, 1000) 
         self.flpprpnt3 = pg.Vector2(200, 750)
         self.flpprclr = [255, 0, 0]
+        self.flpprslnthgt = 1000
         pass
 
     def togglemode(self):
@@ -557,12 +558,13 @@ class proto:
         
         pivot = pg.Vector2((triangpt3.x - triangpt1.x)/2+triangpt1.x, (triangpt3.y-triangpt1.y)/2+triangpt1.y)
         pivotradius = math.sqrt((triangpt3.x-triangpt1.x)**2 + (triangpt3.y-triangpt1.y)**2)/2
+        flpprtp = pg.Vector2((triangpt1.distance_to()),())
        # print(pivotradius)
 
         if pg.key.get_pressed()[pg.K_SPACE] and self.inpbmode:
-           triangpt1 = triangpt1.rotate(-30)
+           #triangpt1 = triangpt1.rotate(-30)
            triangpt2 = triangpt2.rotate(-30)
-           triangpt3 = triangpt3.rotate(-30)
+           #triangpt3 = triangpt3.rotate(-30)
         pass
 
 
@@ -630,6 +632,85 @@ class proto:
 
         pass
 
+    def flipper2(self, surf:pg.Surface, triangpt1:pg.Vector2, slnthght:float, 
+                 triangpt3:pg.Vector2, col:pg.Color):
+        
+        pivot = pg.Vector2((triangpt3.x - triangpt1.x)/2+triangpt1.x, (triangpt3.y-triangpt1.y)/2+triangpt1.y)
+        pivotradius = math.sqrt((triangpt3.x-triangpt1.x)**2 + (triangpt3.y-triangpt1.y)**2)/2
+        flpprtp = pg.Vector2((triangpt1.distance_to(pivot)),(math.sqrt(slnthght**2 - (triangpt1.distance_to(pivot)**2))))
+       # print(pivotradius)
+
+        if pg.key.get_pressed()[pg.K_SPACE] and self.inpbmode:
+           triangpt1 = triangpt1.rotate(-30)
+           #flpprtp = flpprtp.rotate(-30)
+           triangpt3 = triangpt3.rotate(-30)
+        pass
+
+
+        
+        gfxdraw.filled_trigon(surf, int(triangpt1.x), int(triangpt1.y), int(flpprtp.x),
+                              int(flpprtp.y), int(triangpt3.x), int(triangpt3.y), col)
+      #  pg.draw.circle(surf, col, pivot, pivotradius)
+
+        if self.indbmode:
+            if pg.key.get_pressed()[pg.K_LEFT] and self.inpbmode:
+                triangpt1.x -= 1
+                pass
+
+            if pg.key.get_pressed()[pg.K_RIGHT] and self.inpbmode:
+                triangpt1.x += 1
+                pass
+
+            if pg.key.get_pressed()[pg.K_UP] and self.inpbmode:
+                triangpt1.y -= 1
+                pass
+
+            if pg.key.get_pressed()[pg.K_DOWN] and self.inpbmode:
+                triangpt1.y += 1
+                pass    
+
+            if pg.key.get_pressed()[pg.K_COMMA] and self.inpbmode:
+                flpprtp.x -= 1
+                pass
+
+            if pg.key.get_pressed()[pg.K_PERIOD] and self.inpbmode:
+                flpprtp.x += 1
+
+            if pg.key.get_pressed()[pg.K_SLASH] and self.inpbmode:
+                flpprtp.y -= 1
+                pass
+
+            if pg.key.get_pressed()[pg.K_RSHIFT] and self.inpbmode:
+                flpprtp.y += 1
+                pass
+
+            if pg.key.get_pressed()[pg.K_SEMICOLON] and self.inpbmode:
+                triangpt3.x -= 1
+                pass
+
+            if pg.key.get_pressed()[pg.K_QUOTE] and self.inpbmode:
+                triangpt3.x += 1
+                pass
+
+            if pg.key.get_pressed()[pg.K_LEFTBRACKET] and self.inpbmode:
+                triangpt3.y -= 1
+                pass
+
+            if pg.key.get_pressed()[pg.K_RIGHTBRACKET] and self.inpbmode:
+                triangpt3.y += 1
+                pass    
+
+            pg.draw.circle(self.surf, "blue", pivot, 5)
+            pg.draw.line(self.surf, "yellow", pivot, (triangpt3.x, triangpt3.y), 2)
+            pg.draw.line(self.surf, "pink", pivot, (triangpt1.x, triangpt1.y), 2)
+            pg.draw.line(self.surf, "green", pivot, (flpprtp.x, flpprtp.y), 2)
+            
+        pass     
+
+        #print(triangpt2.rotate(10))
+
+        pass
+
     
     def gtcrrmsps(self):
         mousepos = pg.Vector2(mouse.get_pos()[0] + self.pos.x - screen.get_width()/2, mouse.get_pos()[1] + self.pos.y - screen.get_height()/2)
@@ -655,7 +736,8 @@ class proto:
          self.platform(self.surf, "black", pg.Vector2(200, 1300), pg.Vector2(600, 1300), 100)
          #gfxdraw.filled_trigon(self.surf, 100, 800, 300, 1000, 200, 750, [255, 0, 0])
          #pg.draw.circle(self.surf, "red", pg.Vector2(150, 775), 56)
-         self.flipper(self.surf, self.flpprpnt1, self.flpprpnt2, self.flpprpnt3, self.flpprclr)
+         #self.flipper(self.surf, self.flpprpnt1, self.flpprpnt2, self.flpprpnt3, self.flpprclr)
+         self.flipper2(self.surf, self.flpprpnt1, self.flpprslnthgt, self.flpprpnt3, self.flpprclr)
          pg.draw.line(self.surf, "red", [0, self.deathzone], [self.surf.get_width(), self.deathzone], 10)
          self.l1_vert1 = pg.Vector2([self.l1_startpos.x, self.l1_startpos.y - self.l1_height/2])
          self.l1_vert2 = pg.Vector2([self.l1_endpos.x, self.l1_endpos.y - self.l1_height/2])
