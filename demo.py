@@ -243,9 +243,9 @@ class proto:
         self.deathzone = 2000
         self.bumpercentre = pg.Vector2(400, 700)
         self.bumperradius = 100
-        self.flpprpnt1 = pg.Vector2(100, 800) 
+        self.flpprpnt1 = pg.Vector2(200, 800) 
         self.flpprpnt2 = pg.Vector2(300, 1000) 
-        self.flpprpnt3 = pg.Vector2(200, 750)
+        self.flpprpnt3 = pg.Vector2(300, 800)
         self.flpprclr = [255, 0, 0]
         self.flpprslnthgt = 1000
         pass
@@ -537,7 +537,7 @@ class proto:
             self.jh = self.initjh         
             self.flpprpnt1 = pg.Vector2(100, 800) 
             self.flpprpnt2 = pg.Vector2(300, 1000) 
-            self.flpprpnt3 = pg.Vector2(200, 750)
+            self.flpprpnt3 = pg.Vector2(200, 800)
             
             print("Re-initialised all attributes")
 
@@ -637,7 +637,8 @@ class proto:
         
         pivot = pg.Vector2((triangpt3.x - triangpt1.x)/2+triangpt1.x, (triangpt3.y-triangpt1.y)/2+triangpt1.y)
         pivotradius = math.sqrt((triangpt3.x-triangpt1.x)**2 + (triangpt3.y-triangpt1.y)**2)/2
-        flpprtp = pg.Vector2((triangpt1.distance_to(pivot)),(math.sqrt(slnthght**2 - (triangpt1.distance_to(pivot)**2))))
+        flpprtp = pg.Vector2(((triangpt3.x - triangpt1.x)/2),(math.sqrt(slnthght**2 - (triangpt1.distance_to(pivot)**2))))
+        print(triangpt1, triangpt3, flpprtp)
        # print(pivotradius)
 
         lp1 = pg.Vector2([350, 850])
@@ -657,7 +658,7 @@ class proto:
         
         gfxdraw.filled_trigon(surf, int(triangpt1.x), int(triangpt1.y), int(flpprtp.x),
                               int(flpprtp.y), int(triangpt3.x), int(triangpt3.y), col)
-      #  pg.draw.circle(surf, col, pivot, pivotradius)
+        pg.draw.circle(surf, col, pivot, pivotradius)
 
         if self.indbmode:
             if pg.key.get_pressed()[pg.K_LEFT] and self.inpbmode:
