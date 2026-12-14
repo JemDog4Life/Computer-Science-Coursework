@@ -640,13 +640,20 @@ class proto:
         flpprtp = pg.Vector2((triangpt1.distance_to(pivot)),(math.sqrt(slnthght**2 - (triangpt1.distance_to(pivot)**2))))
        # print(pivotradius)
 
+        lp1 = pg.Vector2([350, 850])
+        lp2 = pg.Vector2([600, 1000])
+        FLPPRDSTNTN = pg.Vector2(flpprtp.x, flpprtp.y - 500)
+
         if pg.key.get_pressed()[pg.K_SPACE] and self.inpbmode:
-           triangpt1 = triangpt1.rotate(-30)
-           #flpprtp = flpprtp.rotate(-30)
-           triangpt3 = triangpt3.rotate(-30)
+           #triangpt1 = triangpt1.rotate(-30)
+           flpprtp = FLPPRDSTNTN
+           #triangpt3 = triangpt3.rotate(-30)
+           #lp2 = lp2.rotate_rad(lp2.angle_to((-FLPPRDSTNTN.x,-FLPPRDSTNTN.y)))
+           #lp2 = FLPPRDSTNTN
         pass
 
-
+        pg.draw.line(self.surf, 'yellow', lp1, lp2, 5)
+        pg.draw.circle(self.surf, 'blue', FLPPRDSTNTN, 5)
         
         gfxdraw.filled_trigon(surf, int(triangpt1.x), int(triangpt1.y), int(flpprtp.x),
                               int(flpprtp.y), int(triangpt3.x), int(triangpt3.y), col)
